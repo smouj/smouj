@@ -16,11 +16,11 @@
   "intro": {
     "en": [
       "I build software for the computer on the desk: local AI runtimes, Windows utilities, developer tools and small games.",
-      "The constraint is always the same. It has to work offline, on hardware people already own, and it has to be inspectable rather than magic."
+      "It should work offline on hardware people already own, with behavior they can inspect."
     ],
     "es": [
       "Construyo software para el ordenador que tienes delante: runtimes de IA local, utilidades de Windows, herramientas para desarrolladores y juegos pequeños.",
-      "La restricción es siempre la misma. Tiene que funcionar sin conexión, en hardware que la gente ya tiene, y tiene que poder inspeccionarse en vez de ser magia."
+      "Debe funcionar sin conexión en el hardware que ya tienes y permitirte inspeccionar cómo funciona."
     ]
   },
   "practice": [
