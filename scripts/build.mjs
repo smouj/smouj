@@ -87,6 +87,7 @@ const copy = {
     other: "README.es.md",
     headerAlt: "SMOUJ — independent software",
     footer: "SMOUJ / 013 — independent software",
+    also: "Also on",
     and: "and",
     focus: {}
   },
@@ -106,6 +107,7 @@ const copy = {
     other: "README.md",
     headerAlt: "SMOUJ — software independiente",
     footer: "SMOUJ / 013 — software independiente",
+    also: "También en",
     and: "y",
     focus: focusEs
   }
@@ -125,7 +127,7 @@ function socialBadges(lang) {
   ]);
   return items.map(([alt, href, src]) =>
     '<a href="' + esc(href) + '"><img src="' + esc(src) + '" alt="' + esc(alt) + '"></a>'
-  ).join("&nbsp;\\n  ");
+  ).join("&nbsp;\n  ");
 }
 
 function starBadge(project) {
@@ -146,35 +148,36 @@ function groupTable(group, lang) {
       '" width="34" height="34" alt=""> **[' + esc(project.name) + '](' + esc(project.url) +
       ')**<br><sub>' + esc(focus) + '</sub> | ' + project.desc[lang] +
       '<br><sub>' + metadata + '</sub><br>' + starBadge(project) + ' |';
-  }).join("\\n");
-  return "| " + c.project + " | " + c.overview + " |\\n|:--|:--|\\n" + rows;
+  }).join("\n");
+  return "| " + c.project + " | " + c.overview + " |\n|:--|:--|\n" + rows;
 }
 
 function selectedSection(lang) {
   return projects.groups.map((group) =>
-    "### " + group.title[lang] + "\\n\\n" +
-    "<sub>" + group.deck[lang] + "</sub>\\n\\n" +
+    "### " + group.title[lang] + "\n\n" +
+    "<sub>" + group.deck[lang] + "</sub>\n\n" +
     groupTable(group, lang)
-  ).join("\\n\\n");
+  ).join("\n\n");
 }
 
 function practiceList(lang) {
   return profile.practice.map((principle) =>
     "- **" + principle.title[lang] + ".** " + principle.body[lang]
-  ).join("\\n");
+  ).join("\n");
 }
 
 function toolchainList(lang) {
   return profile.toolchain.map((category) =>
     "- **" + category.label[lang] + "** · " + category.items.join(" · ")
-  ).join("\\n");
+  ).join("\n");
 }
 
 function elsewhereTable(lang) {
+  const c = copy[lang];
   const rows = links.elsewhere.map((link) =>
     "| **" + link.label[lang] + "** | [" + link.value + "](" + link.url + ") |"
-  ).join("\\n");
-  return "| Channel | Where |\\n|:--|:--|\\n" + rows;
+  ).join("\n");
+  return "| " + c.channel + " | " + c.where + " |\n|:--|:--|\n" + rows;
 }
 
 function joinHuman(list, andWord) {
@@ -187,28 +190,28 @@ function joinHuman(list, andWord) {
 
 function readme(lang) {
   const c = copy[lang];
-  const intro = profile.intro[lang].join("\\n\\n");
+  const intro = profile.intro[lang].join("\n\n");
   const social = joinHuman(links.social, c.and);
 
-  return '<p align="center">\\n' +
-    '  <picture>\\n' +
-    '    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">\\n' +
-    '    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">\\n' +
-    '    <img src="assets/banner-light.png" alt="' + esc(c.headerAlt) + '" width="100%">\\n' +
-    '  </picture>\\n' +
-    '</p>\\n\\n' +
-    '<p align="center">\\n  ' + socialBadges(lang) + '\\n</p>\\n\\n' +
-    '## ' + c.profile + '\\n\\n' +
-    '<p align="center"><strong>' + esc(profile.tagline[lang]) + '</strong></p>\\n\\n' +
-    intro + '\\n\\n' +
-    '## ' + c.selected + '\\n\\n<sub>' + c.deckSelected + '</sub>\\n\\n' +
-    selectedSection(lang) + '\\n\\n' +
-    '## ' + c.practice + '\\n\\n' + practiceList(lang) + '\\n\\n' +
-    '## ' + c.toolchain + '\\n\\n' + toolchainList(lang) + '\\n\\n' +
-    '## ' + c.elsewhere + '\\n\\n' + elsewhereTable(lang) + '\\n\\n' +
-    '<sub>' + c.also + ' ' + social + '. [' + c.support + '](' + esc(links.support.url) + ')</sub>\\n\\n' +
-    '---\\n\\n' +
-    '<p align="center"><sub>' + esc(c.footer) + '</sub></p>\\n';
+  return '<p align="center">\n' +
+    '  <picture>\n' +
+    '    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">\n' +
+    '    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">\n' +
+    '    <img src="assets/banner-light.png" alt="' + esc(c.headerAlt) + '" width="100%">\n' +
+    '  </picture>\n' +
+    '</p>\n\n' +
+    '<p align="center">\n  ' + socialBadges(lang) + '\n</p>\n\n' +
+    '## ' + c.profile + '\n\n' +
+    '<p align="center"><strong>' + esc(profile.tagline[lang]) + '</strong></p>\n\n' +
+    intro + '\n\n' +
+    '## ' + c.selected + '\n\n<sub>' + c.deckSelected + '</sub>\n\n' +
+    selectedSection(lang) + '\n\n' +
+    '## ' + c.practice + '\n\n' + practiceList(lang) + '\n\n' +
+    '## ' + c.toolchain + '\n\n' + toolchainList(lang) + '\n\n' +
+    '## ' + c.elsewhere + '\n\n' + elsewhereTable(lang) + '\n\n' +
+    '<sub>' + c.also + ' ' + social + '. [' + c.support + '](' + esc(links.support.url) + ')</sub>\n\n' +
+    '---\n\n' +
+    '<p align="center"><sub>' + esc(c.footer) + '</sub></p>\n';
 }
 
 for (const lang of ["en", "es"]) {
