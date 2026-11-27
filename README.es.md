@@ -11,6 +11,7 @@
   <a href="https://huggingface.co/Smouj013"><img src="https://img.shields.io/badge/Hugging%20Face-Smouj013-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face"></a>&nbsp;
   <a href="https://bsky.app/profile/smouj013.bsky.social"><img src="https://img.shields.io/badge/Bluesky-%40smouj013-0085FF?style=flat-square&amp;logo=bluesky&amp;logoColor=white" alt="Bluesky"></a>&nbsp;
   <a href="https://discord.gg/BVWXWY5eUT"><img src="https://img.shields.io/badge/Discord-Smouj013-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white" alt="Discord"></a>&nbsp;
+  <a href="https://www.paypal.com/ncp/payment/XUY7RB9X2JE2G"><img src="https://img.shields.io/badge/PayPal-Donate-00457C?style=flat-square&amp;logo=paypal&amp;logoColor=white" alt="PayPal"></a>&nbsp;
   <a href="README.md"><img src="https://img.shields.io/badge/English-README-6E7681?style=flat-square" alt="English"></a>
 </p>
 
