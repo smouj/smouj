@@ -121,6 +121,11 @@ function socialBadges(lang) {
     socialBadgeUrls[link.label]
   ]);
   items.push([
+    "PayPal",
+    links.support.url,
+    "https://img.shields.io/badge/PayPal-Donate-00457C?style=flat-square&logo=paypal&logoColor=white"
+  ]);
+  items.push([
     c.language,
     c.other,
     "https://img.shields.io/badge/" + encodeURIComponent(c.language) + "-README-6E7681?style=flat-square"
